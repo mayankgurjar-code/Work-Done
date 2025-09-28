@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>My To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+</head>
+<body>
+  <div class="app">
+    <h1>📝 To-Do App</h1>
+
+    <div class="input-section">
+      <input id="taskInput" type="text" placeholder="Enter a task..." />
+      <input id="dueDate" type="date" />
+      <label><input type="checkbox" id="dailyTask" /> Daily</label>
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <!-- Completion percentage text -->
+    <div id="completionPercent" style="margin: 10px 0; font-weight: bold; font-size: 16px; text-align:center; color:#90caf9;"></div>
+
+    <div id="shelves"></div>
+
+    <button onclick="showStats()">📅 View Monthly, Weekly & Calendar Stats</button>
+
+    <div id="backgroundSelector" style="margin:20px 0; text-align:center;">
+      <label for="backgroundInput" style="color:#90caf9; cursor:pointer;">🖼️ Select Custom Background</label>
+      <input id="backgroundInput" type="file" accept="image/*" style="display:none;" />
+      <button id="clearBackgroundBtn" style="margin-left: 10px;">Clear Background</button>
+    </div>
+
+    <div id="statsModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close" onclick="hideStats()">&times;</span>
+        <h2>📈 Stats</h2>
+
+        <!-- Year and Month selectors -->
+        <div style="text-align:center; margin-bottom: 15px;">
+          <label for="yearSelect" style="color:#90caf9; margin-right:5px;">Year:</label>
+          <select id="yearSelect"></select>
+
+          <label for="monthSelect" style="color:#90caf9; margin-left:15px; margin-right:5px;">Month:</label>
+          <select id="monthSelect"></select>
+        </div>
+
+        <!-- View selectors -->
+        <div id="viewSelectors" style="text-align:center; margin-bottom: 15px;">
+          <button data-view="week" class="active">Week</button>
+          <button data-view="month">Month</button>
+          <button data-view="year">Year</button>
+        </div>
+
+        <canvas id="statsChart" width="300" height="200"></canvas>
+        <h3 style="margin-top: 20px;">🗓️ Daily Completion Calendar</h3>
+        <div id="calendarStats" class="calendar-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Register the service worker (PWA)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch(err => console.log('SW registration failed:', err));
+    }
+    if (Notification.permission !== 'granted') {
+      Notification.requestPermission();
+    }
+  </script>
+</body>
+</html>
